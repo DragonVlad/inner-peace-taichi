@@ -10,7 +10,7 @@ body {
     padding: 0 40px;
 }
 
-/* === ОБЕРТКА ПЕРВОГО ЭКРАНА === */
+/* Wrapper of the first screen */
 .hero-wrapper {
     position: relative;
     width: 100%;
@@ -33,7 +33,7 @@ body {
     z-index: 1;
 }
 
-/* === ШАПКА (HEADER) === */
+/* Header */
 .header {
     position: relative;
     z-index: 2;
@@ -100,7 +100,7 @@ body {
     color: #D5B475;
 }
 
-/* === ГЛАВНЫЙ БАННЕР (HERO) === */
+/* Main banner */
 .hero {
     position: relative;
     z-index: 2;
@@ -147,7 +147,6 @@ body {
 .hero__subtitle {
     font-size: 18px;
     font-weight: 400;
-    /* Меняем тонкий 300 на плотный читаемый 400 */
     line-height: 1.55;
     color: rgba(247, 245, 238, 0.92);
     margin-bottom: 40px;
@@ -193,7 +192,7 @@ body {
     background: rgba(213, 180, 117, 0.12);
 }
 
-/* === ИНДИКАТОР ПРОКРУТКИ === */
+/* Scroll indicator */
 .hero__scroll {
     position: absolute;
     bottom: 24px;
@@ -236,7 +235,7 @@ body {
     }
 }
 
-/* About start */
+/* About */
 .section-badge {
     display: inline-block;
     font-family: 'DM Mono', monospace;
@@ -264,7 +263,6 @@ body {
     color: #1E3528;
 }
 
-/* === СЕКЦИЯ ABOUT (О СТУДИИ) === */
 .about {
     background-color: #F7F5EE;
     color: #1E3528;
@@ -312,7 +310,6 @@ body {
 .stat-item__label {
     display: block;
     font-size: 14px;
-    /* Было 13px */
     color: #5C6B62;
 }
 
@@ -368,6 +365,85 @@ body {
     font-size: 12px;
     font-weight: 700;
     color: #1E3528;
+}
+
+/* Masters */
+.instructors {
+    background-color: #F7F5EE;
+    color: #1E3528;
+    padding: 20px 0 120px;
+}
+
+.instructors__header {
+    margin-bottom: 48px;
+}
+
+.instructors__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.instructor-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(30, 53, 40, 0.1);
+    border-radius: 20px;
+    padding: 36px 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.instructor-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(180, 138, 62, 0.4);
+    box-shadow: 0 16px 36px rgba(20, 32, 25, 0.06);
+}
+
+.instructor-card__avatar-wrap {
+    flex-shrink: 0;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(180, 138, 62, 0.35);
+}
+
+.instructor-card__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.instructor-card__avatar--shifted {
+    object-position: center 20%;
+    transform: translate(-22px, 6px) scale(1.5);
+}
+
+.instructor-card__name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1E3528;
+    margin-bottom: 4px;
+}
+
+.instructor-card__role {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #B48A3E;
+    margin-bottom: 16px;
+}
+
+.instructor-card__bio {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #4A5A50;
 }
 
 @media (max-width: 900px) {
