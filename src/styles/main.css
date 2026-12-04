@@ -1,0 +1,243 @@
+body {
+    background-color: #141C17;
+    color: #F7F5EE;
+    font-family: 'Lato', sans-serif;
+}
+
+.container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* === ОБЕРТКА ПЕРВОГО ЭКРАНА === */
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url('../assets/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: 65% 10%;
+    background-repeat: no-repeat;
+}
+
+.hero-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(20, 32, 25, 0.85) 0%, rgba(20, 32, 25, 0.58) 50%, rgba(20, 32, 25, 0.42) 100%),
+        linear-gradient(180deg, rgba(20, 32, 25, 0.6) 0%, rgba(20, 32, 25, 0.15) 40%, rgba(20, 32, 25, 0.65) 100%);
+    z-index: 1;
+}
+
+/* === ШАПКА (HEADER) === */
+.header {
+    position: relative;
+    z-index: 2;
+    padding: 24px 0;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.logo__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #2B4C3B;
+    border: 1px solid rgba(213, 180, 117, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #D5B475;
+}
+
+.nav {
+    display: flex;
+    gap: 32px;
+}
+
+.nav__link {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav__link:hover {
+    color: #D5B475;
+}
+
+.header__cta {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(247, 245, 238, 0.3);
+    background: rgba(17, 24, 20, 0.45);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.header__cta:hover {
+    border-color: #D5B475;
+    color: #D5B475;
+}
+
+/* === ГЛАВНЫЙ БАННЕР (HERO) === */
+.hero {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 40px 0 80px;
+}
+
+.hero .container {
+    width: 100%;
+}
+
+.hero__content {
+    max-width: 640px;
+}
+
+.hero__badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    /* Чуть крупнее (было 12px) */
+    font-weight: 500;
+    /* Более плотное начертание */
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #E2C486;
+    /* Чуть более светлый и теплый золотой, чтобы лучше светился на фоне леса */
+    margin-bottom: 18px;
+}
+
+.hero__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(60px, 7.5vw, 108px);
+    font-weight: 500;
+    /* Уплотняем буквы (вместо тонкого 400) */
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    /* Чуть плотнее ставим буквы друг к другу, как в макете */
+    margin-bottom: 28px;
+}
+
+.hero__title-accent {
+    font-style: italic;
+    font-weight: 600;
+    /* Делаем золотой курсив еще более выразительным */
+    color: #D5B475;
+}
+
+.hero__subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    /* Меняем тонкий 300 на плотный читаемый 400 */
+    line-height: 1.55;
+    color: rgba(247, 245, 238, 0.92);
+    margin-bottom: 40px;
+    max-width: 520px;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.btn--primary {
+    background-color: #D5B475;
+    color: #161C18;
+}
+
+.btn--primary:hover {
+    background-color: #E0C287;
+    transform: translateY(-2px);
+}
+
+.btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(247, 245, 238, 0.3);
+    backdrop-filter: blur(8px);
+    color: #F7F5EE;
+}
+
+.btn--secondary:hover {
+    border-color: #D5B475;
+    background: rgba(213, 180, 117, 0.12);
+}
+
+/* === ИНДИКАТОР ПРОКРУТКИ === */
+.hero__scroll {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(247, 245, 238, 0.8);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero__scroll-arrow {
+    display: inline-block;
+    line-height: 1;
+    animation: scrollBounce 1.2s infinite;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(-25%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+
+    50% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+}
+
+@media (max-width: 900px) {
+    .nav {
+        display: none;
+    }
+}
