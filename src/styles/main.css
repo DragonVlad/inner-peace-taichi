@@ -757,6 +757,75 @@ body {
     border-color: #E2C486;
 }
 
+/* Schedule */
+/* === СЕКЦИЯ SCHEDULE (РАСПИСАНИЕ И ЛОКАЦИИ) === */
+.schedule {
+    background-color: #F7F5EE;
+    color: #1E3528;
+    padding: 40px 0 120px;
+}
+
+.schedule__header {
+    margin-bottom: 48px;
+}
+
+.schedule__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.schedule-item {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr 1.5fr 1.2fr;
+    align-items: center;
+    gap: 20px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(30, 53, 40, 0.1);
+    border-radius: 16px;
+    padding: 24px 36px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.schedule-item:hover {
+    transform: translateX(6px);
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(180, 138, 62, 0.45);
+}
+
+.schedule-item__day {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1E3528;
+}
+
+.schedule-item__time {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: #4A5A50;
+}
+
+.schedule-item__level {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2B3B31;
+}
+
+.schedule-item__location {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 14px;
+    color: #4A5A50;
+}
+
+.schedule-item__pin {
+    flex-shrink: 0;
+    color: #B48A3E;
+}
+
 @media (max-width: 900px) {
     .nav {
         display: none;
@@ -783,5 +852,15 @@ body {
     .pricing-card:hover,
     .pricing-card--active {
         transform: none;
+    }
+
+    .schedule-item {
+        grid-template-columns: 1fr 1fr;
+        padding: 20px 24px;
+        gap: 12px;
+    }
+
+    .schedule-item__location {
+        justify-content: flex-start;
     }
 }
