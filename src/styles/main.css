@@ -267,6 +267,8 @@ body {
     background-color: #F7F5EE;
     color: #1E3528;
     padding: 120px 0 100px;
+    /* Scrolls to 100px below the top edge of the section */
+    scroll-margin-top: -100px;
 }
 
 .about__inner {
@@ -452,6 +454,8 @@ body {
     background-color: #EAE6DA;
     color: #1E3528;
     padding: 120px 0;
+    /* Scrolls to 100px below the top edge of the section */
+    scroll-margin-top: -100px;
 }
 
 .classes__header {
@@ -598,6 +602,8 @@ body {
     background-color: #F7F5EE;
     color: #1E3528;
     padding: 120px 0 80px;
+    /* Scrolls to 100px below the top edge of the section */
+    scroll-margin-top: -100px;
 }
 
 .pricing__header {
@@ -913,6 +919,8 @@ body {
     background-color: #F7F5EE;
     color: #1E3528;
     padding: 110px 0 120px;
+    /* Scrolls to 100px below the top edge of the section */
+    scroll-margin-top: -100px;
 }
 
 .contact__info,
