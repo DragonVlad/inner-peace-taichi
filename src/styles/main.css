@@ -826,6 +826,89 @@ body {
     color: #B48A3E;
 }
 
+/* Newsletter */
+.newsletter {
+    background-color: #27532A;
+    color: #F7F5EE;
+    padding: 88px 0;
+}
+
+.newsletter__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: 56px;
+}
+
+.newsletter__badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #D5B475;
+    margin-bottom: 14px;
+}
+
+.newsletter__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(36px, 4.2vw, 48px);
+    font-weight: 500;
+    line-height: 1.08;
+    color: #F7F5EE;
+    margin-bottom: 18px;
+}
+
+.newsletter__title em {
+    font-style: italic;
+    font-weight: 500;
+}
+
+.newsletter__desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(247, 245, 238, 0.78);
+    max-width: 440px;
+}
+
+.newsletter__form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.newsletter__input {
+    flex: 1;
+    height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(247, 245, 238, 0.16);
+    background-color: rgba(247, 245, 238, 0.08);
+    color: #F7F5EE;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.newsletter__input::placeholder {
+    color: rgba(247, 245, 238, 0.45);
+}
+
+.newsletter__input:focus {
+    border-color: #D5B475;
+    background-color: rgba(247, 245, 238, 0.12);
+}
+
+.newsletter__btn {
+    flex-shrink: 0;
+    height: 52px;
+    padding: 0 32px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
 @media (max-width: 900px) {
     .nav {
         display: none;
@@ -862,5 +945,15 @@ body {
 
     .schedule-item__location {
         justify-content: flex-start;
+    }
+
+    .newsletter__inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .newsletter__form {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
