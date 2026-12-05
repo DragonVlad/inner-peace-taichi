@@ -542,7 +542,6 @@ body {
 }
 
 /* Philosophy quote */
-/* === СЕКЦИЯ QUOTE-BANNER (ЦИТАТА НА ФОНЕ БАМБУКА) === */
 .quote-banner {
     position: relative;
     width: 100%;
@@ -594,6 +593,170 @@ body {
     color: rgba(247, 245, 238, 0.8);
 }
 
+/* Pricing */
+.pricing {
+    background-color: #F7F5EE;
+    color: #1E3528;
+    padding: 120px 0 80px;
+}
+
+.pricing__header {
+    margin-top: 56px;
+}
+
+.pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(30, 53, 40, 0.12);
+    border-radius: 20px;
+    padding: 40px 36px;
+    transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pricing-card:hover,
+.pricing-card--active {
+    background-color: #27532A;
+    border-color: #27532A;
+    color: #F7F5EE;
+    transform: translateY(-14px);
+    box-shadow: 0 24px 50px rgba(20, 45, 24, 0.18);
+}
+
+.pricing-card__name {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6B7B70;
+    margin-bottom: 16px;
+    transition: color 0.35s ease;
+}
+
+.pricing-card:hover .pricing-card__name,
+.pricing-card--active .pricing-card__name {
+    color: rgba(247, 245, 238, 0.72);
+}
+
+.pricing-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.pricing-card__amount {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+    color: #1E3528;
+    transition: color 0.35s ease;
+}
+
+.pricing-card:hover .pricing-card__amount,
+.pricing-card--active .pricing-card__amount {
+    color: #F7F5EE;
+}
+
+.pricing-card__period {
+    font-size: 15px;
+    color: #6B7B70;
+    transition: color 0.35s ease;
+}
+
+.pricing-card:hover .pricing-card__period,
+.pricing-card--active .pricing-card__period {
+    color: rgba(247, 245, 238, 0.72);
+}
+
+.pricing-card__subtitle {
+    font-size: 15px;
+    color: #4A5A50;
+    margin-bottom: 32px;
+    transition: color 0.35s ease;
+}
+
+.pricing-card:hover .pricing-card__subtitle,
+.pricing-card--active .pricing-card__subtitle {
+    color: rgba(247, 245, 238, 0.85);
+}
+
+.pricing-card__features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+.pricing-card__features li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #2B3B31;
+    transition: color 0.35s ease;
+}
+
+.pricing-card__features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #B48A3E;
+    transition: background-color 0.35s ease;
+}
+
+.pricing-card:hover .pricing-card__features li,
+.pricing-card--active .pricing-card__features li {
+    color: rgba(247, 245, 238, 0.92);
+}
+
+.pricing-card:hover .pricing-card__features li::before,
+.pricing-card--active .pricing-card__features li::before {
+    background-color: #D5B475;
+}
+
+.pricing-card__btn {
+    margin-top: auto;
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+    font-weight: 500;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.btn--outline {
+    background-color: transparent;
+    border: 1px solid rgba(30, 53, 40, 0.35);
+    color: #1E3528;
+}
+
+.pricing-card:hover .pricing-card__btn,
+.pricing-card--active .pricing-card__btn {
+    background-color: #D5B475;
+    border-color: #D5B475;
+    color: #142019;
+    font-weight: 700;
+}
+
+.pricing-card:hover .pricing-card__btn:hover,
+.pricing-card--active .pricing-card__btn:hover {
+    background-color: #E2C486;
+    border-color: #E2C486;
+}
+
 @media (max-width: 900px) {
     .nav {
         display: none;
@@ -610,5 +773,15 @@ body {
 
     .about__quote {
         left: 16px;
+    }
+
+    .pricing__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .pricing-card:hover,
+    .pricing-card--active {
+        transform: none;
     }
 }
