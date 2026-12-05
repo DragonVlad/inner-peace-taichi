@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/public/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inner Peace - Tai chi & Qigong Studio</title>
@@ -21,14 +21,14 @@
         <a href="#" class="logo">
           <span class="logo__icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <!-- Внешний контур -->
+              <!-- External contour -->
               <circle cx="12" cy="12" r="9.5" />
-              <!-- Закрашенная правая (Инь) половина -->
+              <!-- The shaded right (Yin) half -->
               <path d="M12 2.5a9.5 9.5 0 0 1 0 19a4.75 4.75 0 0 1 0-9.5a4.75 4.75 0 0 0 0-9.5z" fill="currentColor"
                 stroke="none" />
-              <!-- Точка внутри светлой части (золотая) -->
+              <!-- A point inside the light-colored part (golden) -->
               <circle cx="12" cy="7.25" r="1.3" fill="currentColor" stroke="none" />
-              <!-- Точка внутри закрашенной части (цвета зеленого кружка) -->
+              <!-- A point inside the shaded area (the color of the green circle) -->
               <circle cx="12" cy="16.75" r="1.3" fill="#2B4C3B" stroke="none" />
             </svg>
           </span>
@@ -44,7 +44,7 @@
           <a href="#contact" class="nav__link">Contact</a>
         </nav>
 
-        <a href="#trial" class="header__cta">Member Area</a>
+        <button type="button" class="header__cta" data-open-member>Member Area</button>
       </div>
     </header>
 
@@ -65,7 +65,7 @@
           </p>
 
           <div class="hero__actions">
-            <a href="#classes" class="btn btn--primary">Explore Classes →</a>
+            <a href="#classes" class="btn btn--primary">Explore Classes</a>
             <a href="#trial" class="btn btn--secondary">Book Free Trial</a>
           </div>
         </div>
@@ -123,7 +123,7 @@
 
         <div class="about__media">
           <div class="about__image-wrap">
-            <img src="./src/assets/images/bamboo forest.avif" alt="Green bamboo grove in morning light"
+            <img src="/src/assets/images/bamboo-forest.avif" alt="Green bamboo grove in morning light"
               class="about__image">
           </div>
 
@@ -148,7 +148,7 @@
         <div class="instructors__grid">
           <article class="instructor-card">
             <div class="instructor-card__avatar-wrap">
-              <img src="./src/assets/images/instructor-1.avif" alt="Master Chen Lin practicing Tai Chi"
+              <img src="/src/assets/images/instructor-1.avif" alt="Master Chen Lin practicing Tai Chi"
                 class="instructor-card__avatar">
             </div>
             <div class="instructor-card__info">
@@ -164,7 +164,7 @@
 
           <article class="instructor-card">
             <div class="instructor-card__avatar-wrap">
-              <img src="./src/assets/images/instructor-2.avif" alt="Hannah Vance, therapeutic Wushu coach"
+              <img src="/src/assets/images/instructor-2.avif" alt="Hannah Vance, therapeutic Wushu coach"
                 class="instructor-card__avatar instructor-card__avatar--shifted">
             </div>
             <div class="instructor-card__info">
@@ -194,7 +194,7 @@
         <div class="classes__grid">
           <article class="class-card">
             <div class="class-card__image-wrap">
-              <img src="./src/assets/images/class-taolu.avif" alt="Traditional Yang-style Tai Chi form practice"
+              <img src="/src/assets/images/class-taolu.avif" alt="Traditional Yang-style Tai Chi form practice"
                 class="class-card__image">
             </div>
             <div class="class-card__body">
@@ -231,7 +231,7 @@
 
           <article class="class-card">
             <div class="class-card__image-wrap">
-              <img src="./src/assets/images/class-wushu.avif" alt="Therapeutic Wushu mobility training"
+              <img src="/src/assets/images/class-wushu.avif" alt="Therapeutic Wushu mobility training"
                 class="class-card__image">
             </div>
             <div class="class-card__body">
@@ -249,7 +249,7 @@
 
           <article class="class-card">
             <div class="class-card__image-wrap">
-              <img src="./src/assets/images/class-weapons.jpg" alt="Traditional Tai Chi sword and fan practice"
+              <img src="/src/assets/images/class-weapons.jpg" alt="Traditional Tai Chi sword and fan practice"
                 class="class-card__image class-card__image--bottom">
             </div>
             <div class="class-card__body">
@@ -268,7 +268,7 @@
 
           <article class="class-card">
             <div class="class-card__image-wrap">
-              <img src="./src/assets/images/class-family.jpg" alt="Family and beginner weekend Tai Chi workshop"
+              <img src="/src/assets/images/class-family.jpg" alt="Family and beginner weekend Tai Chi workshop"
                 class="class-card__image">
             </div>
             <div class="class-card__body">
@@ -356,7 +356,7 @@
             </button>
           </article>
 
-          <!-- Plan 3:  -->
+          <!-- Plan 3: Family -->
           <article class="pricing-card">
             <h3 class="pricing-card__name">Family</h3>
             <p class="pricing-card__price">
@@ -528,7 +528,7 @@
           </ul>
 
           <div class="contact__image-wrap">
-            <img src="./src/assets/images/contact-practice.avif" alt="Outdoor Tai Chi practice on a sunny lawn"
+            <img src="/src/assets/images/contact-practice.avif" alt="Outdoor Tai Chi practice on a sunny lawn"
               class="contact__image">
           </div>
         </div>
@@ -563,7 +563,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="#" class="logo footer__logo">
-            <img src="/public/logo.svg" alt="Inner Peace Logo" width="32" height="32">
+            <img src="/logo.svg" alt="Inner Peace Logo" width="32" height="32">
             <span>Inner Peace</span>
           </a>
           <p class="footer__tagline">
@@ -592,15 +592,14 @@
   </footer>
 
   <!-- Chinese scroll -->
-  <!-- Модальное окно со свитком и картой -->
   <div class="scroll-modal" id="map-modal" aria-hidden="true">
     <div class="scroll-modal__backdrop" data-close-map></div>
 
     <div class="chinese-scroll" role="dialog" aria-modal="true" aria-labelledby="scroll-map-title">
-      <!-- Верхний валик свитка -->
+      <!-- Upper scroll roller -->
       <div class="chinese-scroll__roller chinese-scroll__roller--top" aria-hidden="true"></div>
 
-      <!-- Разворачиваемое пергаментное полотно -->
+      <!-- Unrolling parchment sheet -->
       <div class="chinese-scroll__paper">
         <div class="chinese-scroll__content">
           <div class="chinese-scroll__header">
@@ -621,8 +620,35 @@
         </div>
       </div>
 
-      <!-- Нижний валик свитка -->
+      <!-- Lower scroll roller -->
       <div class="chinese-scroll__roller chinese-scroll__roller--bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Member Area Modal -->
+  <div class="member-modal" id="member-modal" aria-hidden="true">
+    <div class="member-modal__backdrop" data-close-member></div>
+
+    <div class="member-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+      <button type="button" class="member-modal__close" data-close-member aria-label="Close modal">
+        &times;
+      </button>
+
+      <span class="section-badge">Student Portal</span>
+      <h3 id="member-modal-title" class="member-modal__title">Member Area</h3>
+      <p class="member-modal__desc">
+        Sign in to access video lessons, seasonal workshop recordings, and your personal practice schedule.
+      </p>
+
+      <form class="member-modal__form" id="member-login-form">
+        <input type="email" class="contact__input" placeholder="Member Email" aria-label="Member Email" required>
+        <input type="password" class="contact__input" placeholder="Password" aria-label="Password" required>
+        <button type="submit" class="btn contact__submit">Sign In</button>
+        <p class="member-modal__note" id="member-login-note" hidden>
+          Portal access is available to active studio members. Need an account? <a href="#pricing"
+            data-close-member>Choose a membership</a>.
+        </p>
+      </form>
     </div>
   </div>
 

@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #141C17;
     color: #F7F5EE;
@@ -90,8 +94,10 @@ body {
     border: 1px solid rgba(247, 245, 238, 0.3);
     background: rgba(17, 24, 20, 0.45);
     backdrop-filter: blur(8px);
+    color: #F7F5EE;
     font-size: 13px;
     font-weight: 400;
+    cursor: pointer;
     transition: all 0.3s ease;
 }
 
@@ -229,12 +235,6 @@ body {
     }
 }
 
-@media (max-width: 900px) {
-    .nav {
-        display: none;
-    }
-}
-
 /* About */
 .section-badge {
     display: inline-block;
@@ -322,9 +322,9 @@ body {
     border-radius: 20px;
     overflow: hidden;
     height: 85vh;
-    /* Занимает 85% высоты экрана на любом мониторе или ноутбуке */
+    /* Takes up 85% of the screen height on any monitor or laptop */
     min-height: 540px;
-    /* Страховка, чтобы на совсем низких экранах не сжималась */
+    /* A safeguard to prevent it from shrinking on very short screens */
     box-shadow: 0 20px 40px rgba(20, 32, 25, 0.08);
 }
 
@@ -973,7 +973,6 @@ body {
     object-fit: cover;
 }
 
-/* Правая колонка: форма */
 .contact__form {
     display: flex;
     flex-direction: column;
@@ -1132,19 +1131,7 @@ body {
     transform: translate(2px, -2px);
 }
 
-.contact__address-btn {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    text-align: left;
-    color: #2B3B31;
-    text-decoration: none;
-    outline: none;
-    cursor: pointer;
-}
-
-/* === МОДАЛЬНОЕ ОКНО: КИТАЙСКИЙ СВИТОК === */
+/* Chinese scroll modal */
 .scroll-modal {
     position: fixed;
     inset: 0;
@@ -1194,7 +1181,6 @@ body {
     transform: translateY(0) scale(1);
 }
 
-/* Простые коричневые валики свитка */
 .chinese-scroll__roller {
     position: relative;
     width: 100%;
@@ -1228,7 +1214,6 @@ body {
     right: -8px;
 }
 
-/* Пергаментное полотно, которое разворачивается вниз */
 .chinese-scroll__paper {
     width: 93%;
     max-height: 0;
@@ -1311,6 +1296,112 @@ body {
     height: 100%;
     border: 0;
     display: block;
+}
+
+/* Member Area Modal */
+.member-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.member-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.member-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(14, 22, 17, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+.member-modal__dialog {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    background-color: #F7F5EE;
+    color: #1E3528;
+    border: 1px solid rgba(180, 138, 62, 0.4);
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    transform: translateY(16px);
+    transition: transform 0.3s ease;
+}
+
+.member-modal.is-open .member-modal__dialog {
+    transform: translateY(0);
+}
+
+.member-modal__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 53, 40, 0.2);
+    background-color: rgba(30, 53, 40, 0.05);
+    color: #1E3528;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.member-modal__close:hover {
+    background-color: #27532A;
+    color: #F7F5EE;
+    transform: rotate(90deg);
+}
+
+.member-modal__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.member-modal__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4A5A50;
+    margin-bottom: 24px;
+}
+
+.member-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.member-modal__note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #9E7428;
+    background-color: rgba(180, 138, 62, 0.12);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-top: 4px;
+}
+
+.member-modal__note a {
+    font-weight: 700;
+    text-decoration: underline;
 }
 
 @media (max-width: 900px) {

@@ -2,7 +2,7 @@ import './styles/reset.css';
 import './styles/variables.css';
 import './styles/main.css';
 
-// Выбор тарифа по клику на кнопку внутри карточки
+// Select a plan by clicking the button inside the card
 const pricingButtons = document.querySelectorAll('.pricing-card__btn');
 const pricingCards = document.querySelectorAll('.pricing-card');
 
@@ -10,7 +10,7 @@ pricingButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const selectedCard = btn.closest('.pricing-card');
 
-    // Сбрасываем выделение и возвращаем исходный текст у всех остальных карточек
+    // Clear the selection and restore the original text for all other cards
     pricingCards.forEach((card) => {
       card.classList.remove('pricing-card--active');
       const cardBtn = card.querySelector('.pricing-card__btn');
@@ -19,18 +19,18 @@ pricingButtons.forEach((btn) => {
       }
     });
 
-    // Сохраняем исходный текст кнопки при первом клике и меняем на "Selected"
+    // Save the button's original text upon the first click and change it to "Selected"
     if (!btn.dataset.defaultText) {
       btn.dataset.defaultText = btn.textContent.trim();
     }
     btn.textContent = 'Selected ✓';
 
-    // Фиксируем зеленый цвет у выбранной карточки
+    // We set the selected card to green
     selectedCard.classList.add('pricing-card--active');
   });
 });
 
-//Chinese scroll
+//Chinese scroll modal
 const mapModal = document.getElementById('map-modal');
 const openMapBtn = document.querySelector('[data-open-map]');
 const closeMapTriggers = document.querySelectorAll('[data-close-map]');
@@ -62,3 +62,45 @@ document.addEventListener('keydown', (event) => {
     closeScrollModal();
   }
 });
+
+// Member Area modal
+const memberModal = document.getElementById('member-modal');
+const openMemberBtn = document.querySelector('[data-open-member]');
+const closeMemberTriggers = document.querySelectorAll('[data-close-member]');
+const memberLoginForm = document.getElementById('member-login-form');
+const memberLoginNote = document.getElementById('member-login-note');
+
+function openMemberModal() {
+  if (!memberModal) return;
+  memberModal.classList.add('is-open');
+  memberModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMemberModal() {
+  if (!memberModal || !memberModal.classList.contains('is-open')) return;
+  memberModal.classList.remove('is-open');
+  memberModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (openMemberBtn) {
+  openMemberBtn.addEventListener('click', openMemberModal);
+}
+
+closeMemberTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', closeMemberModal);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeMemberModal();
+  }
+});
+
+if (memberLoginForm && memberLoginNote) {
+  memberLoginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    memberLoginNote.hidden = false;
+  });
+}
