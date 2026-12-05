@@ -497,7 +497,10 @@
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
               </span>
-              <span>Bamboo Pavilion Studio, 24 Serenity Lane</span>
+              <button type="button" class="contact__address-btn" data-open-map>
+                <span>Bamboo Pavilion Studio, Carrall Street</span>
+                <span class="contact__map-pill">View Map &nearr;</span>
+              </button>
             </li>
 
             <li class="contact__detail-item">
@@ -588,6 +591,40 @@
     </div>
   </footer>
 
+  <!-- Chinese scroll -->
+  <!-- Модальное окно со свитком и картой -->
+  <div class="scroll-modal" id="map-modal" aria-hidden="true">
+    <div class="scroll-modal__backdrop" data-close-map></div>
+
+    <div class="chinese-scroll" role="dialog" aria-modal="true" aria-labelledby="scroll-map-title">
+      <!-- Верхний валик свитка -->
+      <div class="chinese-scroll__roller chinese-scroll__roller--top" aria-hidden="true"></div>
+
+      <!-- Разворачиваемое пергаментное полотно -->
+      <div class="chinese-scroll__paper">
+        <div class="chinese-scroll__content">
+          <div class="chinese-scroll__header">
+            <div>
+              <span class="chinese-scroll__badge">Studio Location</span>
+              <h3 id="scroll-map-title" class="chinese-scroll__title">Bamboo Pavilion Studio, Carrall Street</h3>
+            </div>
+            <button type="button" class="chinese-scroll__close" data-close-map aria-label="Close map">
+              &times;
+            </button>
+          </div>
+
+          <div class="chinese-scroll__map-wrap">
+            <iframe title="Studio Location Map" class="chinese-scroll__map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2602.821008555406!2d-123.10666722459808!3d49.27978877096067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5486717a910c3af1%3A0x2ad3b98f246a262!2sDr.%20Sun%20Yat-Sen%20Classical%20Chinese%20Garden!5e0!3m2!1sen!2sby!4v1796480350056!5m2!1sen!2sby"
+              allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижний валик свитка -->
+      <div class="chinese-scroll__roller chinese-scroll__roller--bottom" aria-hidden="true"></div>
+    </div>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

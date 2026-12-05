@@ -1097,6 +1097,222 @@ body {
     color: rgba(247, 245, 238, 0.8);
 }
 
+.contact__address-btn {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+    color: #2B3B31;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.contact__map-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9E7428;
+    background-color: rgba(180, 138, 62, 0.14);
+    border: 1px solid rgba(180, 138, 62, 0.35);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact__address-btn:hover .contact__map-pill {
+    background-color: #27532A;
+    border-color: #27532A;
+    color: #F7F5EE;
+    transform: translate(2px, -2px);
+}
+
+.contact__address-btn {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+    color: #2B3B31;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* === МОДАЛЬНОЕ ОКНО: КИТАЙСКИЙ СВИТОК === */
+.scroll-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0.85s ease;
+}
+
+.scroll-modal.is-open {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.scroll-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(14, 22, 17, 0.78);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.scroll-modal.is-open .scroll-modal__backdrop {
+    opacity: 1;
+}
+
+.chinese-scroll {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.scroll-modal.is-open .chinese-scroll {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Простые коричневые валики свитка */
+.chinese-scroll__roller {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5C3D24 0%, #3A2414 55%, #24150B 100%);
+    border-top: 1px solid rgba(213, 180, 117, 0.5);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    z-index: 3;
+}
+
+.chinese-scroll__roller::before,
+.chinese-scroll__roller::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 28px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #E5C88B 0%, #B48A3E 50%, #7D5C22 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.chinese-scroll__roller::before {
+    left: -8px;
+}
+
+.chinese-scroll__roller::after {
+    right: -8px;
+}
+
+/* Пергаментное полотно, которое разворачивается вниз */
+.chinese-scroll__paper {
+    width: 93%;
+    max-height: 0;
+    overflow: hidden;
+    background: linear-gradient(90deg, #E8DFC8 0%, #F7F2E4 8%, #F7F2E4 92%, #E8DFC8 100%);
+    border-left: 3px solid #C8A45D;
+    border-right: 3px solid #C8A45D;
+    box-shadow: inset 0 14px 22px -12px rgba(35, 22, 10, 0.35),
+        inset 0 -14px 22px -12px rgba(35, 22, 10, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-modal.is-open .chinese-scroll__paper {
+    max-height: 520px;
+}
+
+.chinese-scroll__content {
+    padding: 24px 28px 28px;
+    color: #1E3528;
+}
+
+.chinese-scroll__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.chinese-scroll__badge {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9E7428;
+    margin-bottom: 4px;
+}
+
+.chinese-scroll__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1E3528;
+}
+
+.chinese-scroll__close {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 53, 40, 0.2);
+    background-color: rgba(30, 53, 40, 0.06);
+    color: #1E3528;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.chinese-scroll__close:hover {
+    background-color: #27532A;
+    color: #F7F5EE;
+    transform: rotate(90deg);
+}
+
+.chinese-scroll__map-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(180, 138, 62, 0.45);
+    height: 340px;
+}
+
+.chinese-scroll__map {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
 @media (max-width: 900px) {
     .nav {
         display: none;

@@ -29,3 +29,36 @@ pricingButtons.forEach((btn) => {
     selectedCard.classList.add('pricing-card--active');
   });
 });
+
+//Chinese scroll
+const mapModal = document.getElementById('map-modal');
+const openMapBtn = document.querySelector('[data-open-map]');
+const closeMapTriggers = document.querySelectorAll('[data-close-map]');
+
+function openScrollModal() {
+  if (!mapModal) return;
+  mapModal.classList.add('is-open');
+  mapModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeScrollModal() {
+  if (!mapModal || !mapModal.classList.contains('is-open')) return;
+  mapModal.classList.remove('is-open');
+  mapModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (openMapBtn) {
+  openMapBtn.addEventListener('click', openScrollModal);
+}
+
+closeMapTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', closeScrollModal);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeScrollModal();
+  }
+});
