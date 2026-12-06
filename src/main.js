@@ -104,3 +104,24 @@ if (memberLoginForm && memberLoginNote) {
     memberLoginNote.hidden = false;
   });
 }
+
+// Форма подписки на рассылку (Newsletter)
+const newsletterForm = document.querySelector('.newsletter__form');
+
+if (newsletterForm) {
+  const submitBtn = newsletterForm.querySelector('.newsletter__btn');
+  const defaultBtnText = submitBtn.textContent.trim();
+
+  newsletterForm.addEventListener('submit', (event) => {
+    event.preventDefault(); // Останавливаем перезагрузку и выброс наверх страницы
+
+    newsletterForm.reset(); // Очищаем поле ввода
+    submitBtn.textContent = 'Subscribed ✓';
+    submitBtn.classList.add('is-sent');
+
+    setTimeout(() => {
+      submitBtn.textContent = defaultBtnText;
+      submitBtn.classList.remove('is-sent');
+    }, 3500);
+  });
+}

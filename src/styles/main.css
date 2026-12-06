@@ -914,6 +914,12 @@ body {
     font-weight: 700;
 }
 
+.newsletter__btn.is-sent {
+    background-color: #F7F5EE;
+    color: #27532A;
+    pointer-events: none;
+}
+
 /* Contact */
 .contact {
     background-color: #F7F5EE;
