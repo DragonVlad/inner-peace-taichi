@@ -615,6 +615,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
     align-items: stretch;
+    scroll-margin-top: 50px;
 }
 
 .pricing-card {
