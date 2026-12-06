@@ -105,7 +105,7 @@ if (memberLoginForm && memberLoginNote) {
   });
 }
 
-// Форма подписки на рассылку (Newsletter)
+// Newsletter subscription form
 const newsletterForm = document.querySelector('.newsletter__form');
 
 if (newsletterForm) {
@@ -117,6 +117,27 @@ if (newsletterForm) {
 
     newsletterForm.reset(); // Очищаем поле ввода
     submitBtn.textContent = 'Subscribed ✓';
+    submitBtn.classList.add('is-sent');
+
+    setTimeout(() => {
+      submitBtn.textContent = defaultBtnText;
+      submitBtn.classList.remove('is-sent');
+    }, 3500);
+  });
+}
+
+// Feedback form (Contact)
+const contactForm = document.querySelector('.contact__form');
+
+if (contactForm) {
+  const submitBtn = contactForm.querySelector('.contact__submit');
+  const defaultBtnText = submitBtn.textContent.trim();
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    contactForm.reset();
+    submitBtn.textContent = 'Message Sent ✓';
     submitBtn.classList.add('is-sent');
 
     setTimeout(() => {

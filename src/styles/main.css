@@ -1045,6 +1045,12 @@ body {
     transform: translateY(-2px);
 }
 
+.contact__submit.is-sent {
+    background-color: #D5B475;
+    color: #142019;
+    pointer-events: none;
+}
+
 /* Footer */
 .footer {
     background-color: #141C17;
