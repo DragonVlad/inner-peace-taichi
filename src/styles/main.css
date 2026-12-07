@@ -628,15 +628,6 @@ body {
     transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.pricing-card:hover,
-.pricing-card--active {
-    background-color: #27532A;
-    border-color: #27532A;
-    color: #F7F5EE;
-    transform: translateY(-14px);
-    box-shadow: 0 24px 50px rgba(20, 45, 24, 0.18);
-}
-
 .pricing-card__name {
     font-family: 'DM Mono', monospace;
     font-size: 13px;
@@ -646,11 +637,6 @@ body {
     color: #6B7B70;
     margin-bottom: 16px;
     transition: color 0.35s ease;
-}
-
-.pricing-card:hover .pricing-card__name,
-.pricing-card--active .pricing-card__name {
-    color: rgba(247, 245, 238, 0.72);
 }
 
 .pricing-card__price {
@@ -669,20 +655,10 @@ body {
     transition: color 0.35s ease;
 }
 
-.pricing-card:hover .pricing-card__amount,
-.pricing-card--active .pricing-card__amount {
-    color: #F7F5EE;
-}
-
 .pricing-card__period {
     font-size: 15px;
     color: #6B7B70;
     transition: color 0.35s ease;
-}
-
-.pricing-card:hover .pricing-card__period,
-.pricing-card--active .pricing-card__period {
-    color: rgba(247, 245, 238, 0.72);
 }
 
 .pricing-card__subtitle {
@@ -690,11 +666,6 @@ body {
     color: #4A5A50;
     margin-bottom: 32px;
     transition: color 0.35s ease;
-}
-
-.pricing-card:hover .pricing-card__subtitle,
-.pricing-card--active .pricing-card__subtitle {
-    color: rgba(247, 245, 238, 0.85);
 }
 
 .pricing-card__features {
@@ -725,16 +696,6 @@ body {
     transition: background-color 0.35s ease;
 }
 
-.pricing-card:hover .pricing-card__features li,
-.pricing-card--active .pricing-card__features li {
-    color: rgba(247, 245, 238, 0.92);
-}
-
-.pricing-card:hover .pricing-card__features li::before,
-.pricing-card--active .pricing-card__features li::before {
-    background-color: #D5B475;
-}
-
 .pricing-card__btn {
     margin-top: auto;
     width: 100%;
@@ -750,18 +711,58 @@ body {
     color: #1E3528;
 }
 
-.pricing-card:hover .pricing-card__btn,
-.pricing-card--active .pricing-card__btn {
-    background-color: #D5B475;
-    border-color: #D5B475;
-    color: #142019;
-    font-weight: 700;
+/* -14px upward shift and a gold button (applied both to the active card and when hovering over any card) */
+.pricing-card:hover,
+.pricing-card--active {
+    transform: translateY(-14px);
+
+    & .pricing-card__btn {
+        background-color: #D5B475;
+        border-color: #D5B475;
+        color: #142019;
+        font-weight: 700;
+
+        &:hover {
+            background-color: #E2C486;
+            border-color: #E2C486;
+        }
+    }
 }
 
-.pricing-card:hover .pricing-card__btn:hover,
-.pricing-card--active .pricing-card__btn:hover {
-    background-color: #E2C486;
-    border-color: #E2C486;
+/* Green card theme */
+.pricing__grid:not(:has(.pricing-card--active)) .pricing-card:hover,
+.pricing-card--active {
+    background-color: #27532A;
+    border-color: #27532A;
+    color: #F7F5EE;
+    box-shadow: 0 24px 50px rgba(20, 45, 24, 0.18);
+
+    & .pricing-card__name,
+    & .pricing-card__period {
+        color: rgba(247, 245, 238, 0.72);
+    }
+
+    & .pricing-card__amount {
+        color: #F7F5EE;
+    }
+
+    & .pricing-card__subtitle {
+        color: rgba(247, 245, 238, 0.85);
+    }
+
+    & .pricing-card__features li {
+        color: rgba(247, 245, 238, 0.92);
+
+        &::before {
+            background-color: #D5B475;
+        }
+    }
+}
+
+/* subtle border and the shadow of an adjacent light-colored card, once a plan has been selected */
+.pricing__grid:has(.pricing-card--active) .pricing-card:not(.pricing-card--active):hover {
+    border-color: rgba(180, 138, 62, 0.55);
+    box-shadow: 0 14px 32px rgba(20, 32, 25, 0.06);
 }
 
 /* Schedule */
@@ -1052,6 +1053,41 @@ body {
     pointer-events: none;
 }
 
+.contact__address-btn {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+    color: #2B3B31;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.contact__map-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9E7428;
+    background-color: rgba(180, 138, 62, 0.14);
+    border: 1px solid rgba(180, 138, 62, 0.35);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact__address-btn:hover .contact__map-pill {
+    background-color: #27532A;
+    border-color: #27532A;
+    color: #F7F5EE;
+    transform: translate(2px, -2px);
+}
+
 /* Footer */
 .footer {
     background-color: #141C17;
@@ -1115,41 +1151,6 @@ body {
 
 .footer__legal-link:hover {
     color: rgba(247, 245, 238, 0.8);
-}
-
-.contact__address-btn {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    text-align: left;
-    color: #2B3B31;
-    text-decoration: none;
-    outline: none;
-    cursor: pointer;
-}
-
-.contact__map-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #9E7428;
-    background-color: rgba(180, 138, 62, 0.14);
-    border: 1px solid rgba(180, 138, 62, 0.35);
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.contact__address-btn:hover .contact__map-pill {
-    background-color: #27532A;
-    border-color: #27532A;
-    color: #F7F5EE;
-    transform: translate(2px, -2px);
 }
 
 /* Chinese scroll modal */
