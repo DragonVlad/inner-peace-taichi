@@ -10,7 +10,7 @@ pricingButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const selectedCard = btn.closest('.pricing-card');
 
-    // Clear the selection and restore the original text for all other cards
+    // Clear selection and restore original text for all other cards
     pricingCards.forEach((card) => {
       card.classList.remove('pricing-card--active');
       const cardBtn = card.querySelector('.pricing-card__btn');
@@ -19,18 +19,16 @@ pricingButtons.forEach((btn) => {
       }
     });
 
-    // Save the button's original text upon the first click and change it to "Selected"
+    // Save the button's original text upon first click and change it to "Selected"
     if (!btn.dataset.defaultText) {
       btn.dataset.defaultText = btn.textContent.trim();
     }
     btn.textContent = 'Selected ✓';
-
-    // We set the selected card to green
     selectedCard.classList.add('pricing-card--active');
   });
 });
 
-//Chinese scroll modal
+// Chinese scroll modal
 const mapModal = document.getElementById('map-modal');
 const openMapBtn = document.querySelector('[data-open-map]');
 const closeMapTriggers = document.querySelectorAll('[data-close-map]');
@@ -44,6 +42,7 @@ function openScrollModal() {
 
 function closeScrollModal() {
   if (!mapModal || !mapModal.classList.contains('is-open')) return;
+  document.activeElement?.blur();
   mapModal.classList.remove('is-open');
   mapModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -55,12 +54,6 @@ if (openMapBtn) {
 
 closeMapTriggers.forEach((trigger) => {
   trigger.addEventListener('click', closeScrollModal);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeScrollModal();
-  }
 });
 
 // Member Area modal
@@ -79,6 +72,7 @@ function openMemberModal() {
 
 function closeMemberModal() {
   if (!memberModal || !memberModal.classList.contains('is-open')) return;
+  document.activeElement?.blur();
   memberModal.classList.remove('is-open');
   memberModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -90,12 +84,6 @@ if (openMemberBtn) {
 
 closeMemberTriggers.forEach((trigger) => {
   trigger.addEventListener('click', closeMemberModal);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeMemberModal();
-  }
 });
 
 if (memberLoginForm && memberLoginNote) {
@@ -113,9 +101,9 @@ if (newsletterForm) {
   const defaultBtnText = submitBtn.textContent.trim();
 
   newsletterForm.addEventListener('submit', (event) => {
-    event.preventDefault(); // Останавливаем перезагрузку и выброс наверх страницы
+    event.preventDefault();
 
-    newsletterForm.reset(); // Очищаем поле ввода
+    newsletterForm.reset();
     submitBtn.textContent = 'Subscribed ✓';
     submitBtn.classList.add('is-sent');
 
@@ -146,3 +134,44 @@ if (contactForm) {
     }, 3500);
   });
 }
+
+// Mobile burger menu
+const burgerBtn = document.getElementById('burger-btn');
+const mainNav = document.getElementById('main-nav');
+
+function closeMobileMenu() {
+  if (!burgerBtn || !mainNav) return;
+  mainNav.classList.remove('is-open');
+  burgerBtn.classList.remove('is-active');
+  burgerBtn.setAttribute('aria-expanded', 'false');
+}
+
+if (burgerBtn && mainNav) {
+  burgerBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = mainNav.classList.toggle('is-open');
+    burgerBtn.classList.toggle('is-active', isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close menu on click at any navigation item
+  mainNav.querySelectorAll('.nav__link').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Close menu on click anywhere outside
+  document.addEventListener('click', (event) => {
+    if (mainNav.classList.contains('is-open') && !mainNav.contains(event.target)) {
+      closeMobileMenu();
+    }
+  });
+}
+
+// Global Escape key handler for all modals and mobile menu
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeScrollModal();
+    closeMemberModal();
+    closeMobileMenu();
+  }
+});

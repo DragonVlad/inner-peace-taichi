@@ -36,7 +36,7 @@
           <span class="logo__text">Inner Peace</span>
         </a>
 
-        <nav class="nav">
+        <nav class="nav" id="main-nav" aria-label="Primary navigation">
           <a href="#about" class="nav__link">About</a>
           <a href="#classes" class="nav__link">Classes</a>
           <a href="#schedule" class="nav__link">Schedule</a>
@@ -44,7 +44,15 @@
           <a href="#contact" class="nav__link">Contact</a>
         </nav>
 
-        <button type="button" class="header__cta" data-open-member>Member Area</button>
+        <div class="header__actions">
+          <button type="button" class="header__cta" data-open-member>Member Area</button>
+          <button type="button" class="burger" id="burger-btn" aria-label="Open menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
       </div>
     </header>
 

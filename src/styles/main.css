@@ -40,7 +40,7 @@ body {
 /* Header */
 .header {
     position: relative;
-    z-index: 2;
+    z-index: 20;
     padding: 24px 0;
 }
 
@@ -106,6 +106,52 @@ body {
     color: #D5B475;
 }
 
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(247, 245, 238, 0.3);
+    background: rgba(17, 24, 20, 0.45);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.burger:hover {
+    border-color: #D5B475;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: #F7F5EE;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.burger.is-active span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.burger.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.is-active span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
 /* Main banner */
 .hero {
     position: relative;
@@ -137,7 +183,7 @@ body {
 
 .hero__title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(60px, 7.5vw, 108px);
+    font-size: clamp(44px, 7.5vw, 108px);
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.02em;
@@ -249,7 +295,7 @@ body {
 
 .section-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(42px, 5vw, 68px);
+    font-size: clamp(34px, 5vw, 68px);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.01em;
@@ -1426,9 +1472,54 @@ body {
     text-decoration: underline;
 }
 
+/* Adaptive */
+/* Tablets and Mobile devices (<=900px) */
 @media (max-width: 900px) {
+    .container {
+        padding: 0 24px;
+    }
+
+    .burger {
+        display: flex;
+    }
+
     .nav {
-        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 16px;
+        right: 16px;
+        z-index: 30;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 24px 20px;
+        border-radius: 20px;
+        background-color: #142019;
+        border: 1px solid rgba(213, 180, 117, 0.45);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav__link {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        border-bottom: 1px solid rgba(247, 245, 238, 0.08);
+    }
+
+    .nav__link:last-child {
+        border-bottom: none;
     }
 
     .about {
@@ -1440,8 +1531,36 @@ body {
         gap: 48px;
     }
 
+    .about__image-wrap {
+        height: 440px;
+        min-height: 360px;
+    }
+
     .about__quote {
         left: 16px;
+        max-width: 260px;
+    }
+
+    .instructors {
+        padding-bottom: 80px;
+    }
+
+    .instructors__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .classes {
+        padding: 80px 0;
+    }
+
+    .classes__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .pricing {
+        padding: 80px 0 60px;
     }
 
     .pricing__grid {
@@ -1449,9 +1568,13 @@ body {
         gap: 24px;
     }
 
-    .pricing-card:hover,
+    .pricing__grid .pricing-card:hover,
     .pricing-card--active {
         transform: none;
+    }
+
+    .schedule {
+        padding: 20px 0 80px;
     }
 
     .schedule-item {
@@ -1464,6 +1587,10 @@ body {
         justify-content: flex-start;
     }
 
+    .newsletter {
+        padding: 64px 0;
+    }
+
     .newsletter__inner {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -1472,6 +1599,16 @@ body {
     .newsletter__form {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .newsletter__input {
+        flex: none;
+        width: 100%;
+        height: 52px;
+    }
+
+    .contact {
+        padding: 80px 0;
     }
 
     .contact__inner {
@@ -1495,5 +1632,135 @@ body {
 
     .footer__nav {
         gap: 18px;
+    }
+}
+
+/* Smartphones (<=600px, including Samsung Galaxy S8 360px) */
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .header {
+        padding: 18px 0;
+    }
+
+    .logo {
+        font-size: 20px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .header__actions {
+        gap: 8px;
+    }
+
+    .header__cta {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .burger {
+        width: 36px;
+        height: 36px;
+        padding: 8px;
+    }
+
+    .nav {
+        top: 72px;
+        left: 16px;
+        right: 16px;
+    }
+
+    .hero {
+        padding: 20px 0 84px;
+    }
+
+    .hero-wrapper {
+        background-position: 8% 15%;
+    }
+
+    .hero__badge {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+    }
+
+    .hero__subtitle {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero__actions .btn {
+        justify-content: center;
+        padding: 14px 24px;
+    }
+
+    .about__image-wrap {
+        height: 340px;
+        min-height: 300px;
+    }
+
+    .about__quote {
+        position: static;
+        max-width: 100%;
+        margin-top: 16px;
+    }
+
+    .about__stats {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .instructor-card {
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 16px;
+    }
+
+    .classes__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        padding: 32px 24px;
+    }
+
+    .schedule-item {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 8px;
+    }
+
+    .scroll-modal {
+        padding: 12px;
+    }
+
+    .chinese-scroll__content {
+        padding: 16px 14px 18px;
+    }
+
+    .chinese-scroll__title {
+        font-size: 20px;
+    }
+
+    .chinese-scroll__map-wrap {
+        height: 250px;
+    }
+
+    .member-modal {
+        padding: 16px;
+    }
+
+    .member-modal__dialog {
+        padding: 28px 20px;
     }
 }
