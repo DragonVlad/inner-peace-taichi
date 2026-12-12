@@ -1,34 +1,25 @@
 :root {
-    /* === ФОНЫ === */
-    --bg-dark: #111814;
-    --bg-light: #F8F7F2;
-    --bg-surface: #EFECE4;
-    --bg-green-deep: #1E3226;
+    /* Surfaces & Backgrounds */
+    --bg-dark: #141C17;
+    --bg-light: #F7F5EE;
+    --bg-sand: #EAE6DA;
+    --bg-green: #27532A;
+    --bg-green-hover: #1E4220;
 
-    /* === ТЕКСТ === */
-    --text-light: #F5F2EB;
-    --text-muted: rgba(245, 242, 235, 0.78);
-    --text-dark: #1B3025;
-    --text-muted-dark: #526158;
+    /* Text Colors */
+    --text-light: #F7F5EE;
+    --text-dark: #1E3528;
+    --text-muted: #4A5A50;
+    --text-subtle: #6B7B70;
 
-    /* === АКЦЕНТЫ И ГРАНИЦЫ === */
-    --accent-gold: #D8B979;
-    --accent-gold-hover: #E5C98D;
-    --border-light: rgba(245, 242, 235, 0.25);
-    --border-dark: rgba(27, 48, 37, 0.12);
+    /* Brand Accents */
+    --accent-gold: #D5B475;
+    --accent-gold-hover: #E2C486;
+    --accent-gold-dark: #9E7428;
+    --accent-gold-muted: #B48A3E;
 
-    /* === ТИПОГРАФИКА === */
+    /* Typography */
     --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-    /* === СЕТКА И ОТСТУПЫ === */
-    --container-width: 1280px;
-    --container-padding: 32px;
-    --section-padding: 110px;
-    --radius-sm: 12px;
-    --radius-md: 20px;
-    --radius-pill: 999px;
-
-    /* === АНИМАЦИЯ === */
-    --transition: 0.3s ease;
+    --font-sans: 'Lato', sans-serif;
+    --font-mono: 'DM Mono', monospace;
 }

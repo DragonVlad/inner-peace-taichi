@@ -3,9 +3,9 @@ html {
 }
 
 body {
-    background-color: #141C17;
-    color: #F7F5EE;
-    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-sans);
 }
 
 .container {
@@ -54,7 +54,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 26px;
     font-weight: 600;
 }
@@ -68,7 +68,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #D5B475;
+    color: var(--accent-gold);
 }
 
 .nav {
@@ -85,7 +85,7 @@ body {
 }
 
 .nav__link:hover {
-    color: #D5B475;
+    color: var(--accent-gold);
 }
 
 .header__cta {
@@ -94,7 +94,7 @@ body {
     border: 1px solid rgba(247, 245, 238, 0.3);
     background: rgba(17, 24, 20, 0.45);
     backdrop-filter: blur(8px);
-    color: #F7F5EE;
+    color: var(--text-light);
     font-size: 13px;
     font-weight: 400;
     cursor: pointer;
@@ -102,8 +102,8 @@ body {
 }
 
 .header__cta:hover {
-    border-color: #D5B475;
-    color: #D5B475;
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
 }
 
 .header__actions {
@@ -129,14 +129,14 @@ body {
 }
 
 .burger:hover {
-    border-color: #D5B475;
+    border-color: var(--accent-gold);
 }
 
 .burger span {
     display: block;
     width: 100%;
     height: 1.5px;
-    background-color: #F7F5EE;
+    background-color: var(--bg-light);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -172,17 +172,17 @@ body {
 
 .hero__badge {
     display: inline-block;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #E2C486;
+    color: var(--accent-gold-hover);
     margin-bottom: 18px;
 }
 
 .hero__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: clamp(44px, 7.5vw, 108px);
     font-weight: 500;
     line-height: 0.98;
@@ -193,7 +193,7 @@ body {
 .hero__title-accent {
     font-style: italic;
     font-weight: 600;
-    color: #D5B475;
+    color: var(--accent-gold);
 }
 
 .hero__subtitle {
@@ -223,7 +223,7 @@ body {
 }
 
 .btn--primary {
-    background-color: #D5B475;
+    background-color: var(--accent-gold);
     color: #161C18;
 }
 
@@ -236,11 +236,11 @@ body {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(247, 245, 238, 0.3);
     backdrop-filter: blur(8px);
-    color: #F7F5EE;
+    color: var(--text-light);
 }
 
 .btn--secondary:hover {
-    border-color: #D5B475;
+    border-color: var(--accent-gold);
     background: rgba(213, 180, 117, 0.12);
 }
 
@@ -251,7 +251,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     color: rgba(247, 245, 238, 0.8);
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -284,34 +284,34 @@ body {
 /* About */
 .section-badge {
     display: inline-block;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #9E7428;
+    color: var(--accent-gold-dark);
     margin-bottom: 16px;
 }
 
 .section-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: clamp(34px, 5vw, 68px);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.01em;
-    color: #1E3528;
+    color: var(--text-dark);
     margin-bottom: 28px;
 }
 
 .section-title-accent {
     font-style: italic;
     font-weight: 600;
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 .about {
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: 120px 0 100px;
     /* Scrolls to 100px below the top edge of the section */
     scroll-margin-top: -100px;
@@ -332,7 +332,7 @@ body {
     font-size: 18px;
     font-weight: 400;
     line-height: 1.7;
-    color: #4A5A50;
+    color: var(--text-muted);
     margin-bottom: 22px;
 }
 
@@ -347,11 +347,11 @@ body {
 
 .stat-item__number {
     display: block;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 42px;
     font-weight: 600;
     line-height: 1.1;
-    color: #1E3528;
+    color: var(--text-dark);
     margin-bottom: 6px;
 }
 
@@ -401,24 +401,24 @@ body {
 }
 
 .about__quote-text {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: 19px;
     line-height: 1.35;
-    color: #1E3528;
+    color: var(--text-dark);
     margin-bottom: 12px;
 }
 
 .about__quote-author {
     font-size: 12px;
     font-weight: 700;
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 /* Masters */
 .instructors {
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: 20px 0 120px;
 }
 
@@ -471,20 +471,20 @@ body {
 }
 
 .instructor-card__name {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 32px;
     font-weight: 600;
     line-height: 1.15;
-    color: #1E3528;
+    color: var(--text-dark);
     margin-bottom: 6px;
 }
 
 .instructor-card__role {
     display: block;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 500;
-    color: #B48A3E;
+    color: var(--accent-gold-muted);
     margin-bottom: 18px;
 }
 
@@ -497,8 +497,8 @@ body {
 
 /* Classes */
 .classes {
-    background-color: #EAE6DA;
-    color: #1E3528;
+    background-color: var(--bg-sand);
+    color: var(--text-dark);
     padding: 120px 0;
     /* Scrolls to 100px below the top edge of the section */
     scroll-margin-top: -100px;
@@ -517,7 +517,7 @@ body {
 .class-card {
     display: flex;
     flex-direction: column;
-    background-color: #F7F5EE;
+    background-color: var(--bg-light);
     border: 1px solid rgba(30, 53, 40, 0.08);
     border-radius: 20px;
     overflow: hidden;
@@ -559,11 +559,11 @@ body {
 }
 
 .class-card__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 28px;
     font-weight: 600;
     line-height: 1.2;
-    color: #1E3528;
+    color: var(--text-dark);
     margin-bottom: 12px;
 }
 
@@ -571,7 +571,7 @@ body {
     font-size: 16px;
     font-weight: 400;
     line-height: 1.65;
-    color: #4A5A50;
+    color: var(--text-muted);
     margin-bottom: 24px;
 }
 
@@ -582,12 +582,12 @@ body {
     gap: 6px;
     font-size: 15px;
     font-weight: 700;
-    color: #1E3528;
+    color: var(--text-dark);
     transition: color 0.3s ease, gap 0.3s ease;
 }
 
 .class-card__link:hover {
-    color: #9E7428;
+    color: var(--accent-gold-dark);
     gap: 10px;
 }
 
@@ -625,17 +625,17 @@ body {
 }
 
 .quote-banner__text {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: clamp(34px, 4.5vw, 54px);
     font-weight: 500;
     line-height: 1.15;
-    color: #F7F5EE;
+    color: var(--text-light);
     margin-bottom: 20px;
 }
 
 .quote-banner__author {
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0.25em;
@@ -645,8 +645,8 @@ body {
 
 /* Pricing */
 .pricing {
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: 120px 0 80px;
     /* Scrolls to 100px below the top edge of the section */
     scroll-margin-top: -100px;
@@ -675,12 +675,12 @@ body {
 }
 
 .pricing-card__name {
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #6B7B70;
+    color: var(--text-subtle);
     margin-bottom: 16px;
     transition: color 0.35s ease;
 }
@@ -693,23 +693,23 @@ body {
 }
 
 .pricing-card__amount {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 52px;
     font-weight: 600;
     line-height: 1;
-    color: #1E3528;
+    color: var(--text-dark);
     transition: color 0.35s ease;
 }
 
 .pricing-card__period {
     font-size: 15px;
-    color: #6B7B70;
+    color: var(--text-subtle);
     transition: color 0.35s ease;
 }
 
 .pricing-card__subtitle {
     font-size: 15px;
-    color: #4A5A50;
+    color: var(--text-muted);
     margin-bottom: 32px;
     transition: color 0.35s ease;
 }
@@ -738,7 +738,7 @@ body {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background-color: #B48A3E;
+    background-color: var(--accent-gold-muted);
     transition: background-color 0.35s ease;
 }
 
@@ -754,7 +754,7 @@ body {
 .btn--outline {
     background-color: transparent;
     border: 1px solid rgba(30, 53, 40, 0.35);
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 /* -14px upward shift and a gold button (applied both to the active card and when hovering over any card) */
@@ -763,14 +763,14 @@ body {
     transform: translateY(-14px);
 
     & .pricing-card__btn {
-        background-color: #D5B475;
-        border-color: #D5B475;
+        background-color: var(--accent-gold);
+        border-color: var(--accent-gold);
         color: #142019;
         font-weight: 700;
 
         &:hover {
-            background-color: #E2C486;
-            border-color: #E2C486;
+            background-color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
         }
     }
 }
@@ -778,9 +778,9 @@ body {
 /* Green card theme */
 .pricing__grid:not(:has(.pricing-card--active)) .pricing-card:hover,
 .pricing-card--active {
-    background-color: #27532A;
-    border-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    border-color: var(--bg-green);
+    color: var(--text-light);
     box-shadow: 0 24px 50px rgba(20, 45, 24, 0.18);
 
     & .pricing-card__name,
@@ -789,7 +789,7 @@ body {
     }
 
     & .pricing-card__amount {
-        color: #F7F5EE;
+        color: var(--text-light);
     }
 
     & .pricing-card__subtitle {
@@ -800,7 +800,7 @@ body {
         color: rgba(247, 245, 238, 0.92);
 
         &::before {
-            background-color: #D5B475;
+            background-color: var(--accent-gold);
         }
     }
 }
@@ -813,8 +813,8 @@ body {
 
 /* Schedule */
 .schedule {
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: 40px 0 120px;
 }
 
@@ -847,16 +847,16 @@ body {
 }
 
 .schedule-item__day {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 26px;
     font-weight: 600;
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 .schedule-item__time {
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
-    color: #4A5A50;
+    color: var(--text-muted);
 }
 
 .schedule-item__level {
@@ -871,18 +871,18 @@ body {
     justify-content: flex-end;
     gap: 8px;
     font-size: 14px;
-    color: #4A5A50;
+    color: var(--text-muted);
 }
 
 .schedule-item__pin {
     flex-shrink: 0;
-    color: #B48A3E;
+    color: var(--accent-gold-muted);
 }
 
 /* Newsletter */
 .newsletter {
-    background-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    color: var(--text-light);
     padding: 88px 0;
 }
 
@@ -895,21 +895,21 @@ body {
 
 .newsletter__badge {
     display: inline-block;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #D5B475;
+    color: var(--accent-gold);
     margin-bottom: 14px;
 }
 
 .newsletter__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: clamp(36px, 4.2vw, 48px);
     font-weight: 500;
     line-height: 1.08;
-    color: #F7F5EE;
+    color: var(--text-light);
     margin-bottom: 18px;
 }
 
@@ -938,8 +938,8 @@ body {
     border-radius: 999px;
     border: 1px solid rgba(247, 245, 238, 0.16);
     background-color: rgba(247, 245, 238, 0.08);
-    color: #F7F5EE;
-    font-family: 'Lato', sans-serif;
+    color: var(--text-light);
+    font-family: var(--font-sans);
     font-size: 15px;
     outline: none;
     transition: border-color 0.25s ease, background-color 0.25s ease;
@@ -950,7 +950,7 @@ body {
 }
 
 .newsletter__input:focus {
-    border-color: #D5B475;
+    border-color: var(--accent-gold);
     background-color: rgba(247, 245, 238, 0.12);
 }
 
@@ -963,15 +963,15 @@ body {
 }
 
 .newsletter__btn.is-sent {
-    background-color: #F7F5EE;
-    color: #27532A;
+    background-color: var(--bg-light);
+    color: var(--bg-green);
     pointer-events: none;
 }
 
 /* Contact */
 .contact {
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: 110px 0 120px;
     /* Scrolls to 100px below the top edge of the section */
     scroll-margin-top: -100px;
@@ -1007,7 +1007,7 @@ body {
 }
 
 .contact__detail-item a:hover {
-    color: #9E7428;
+    color: var(--accent-gold-dark);
 }
 
 .contact__icon {
@@ -1016,7 +1016,7 @@ body {
     height: 40px;
     border-radius: 50%;
     background-color: rgba(39, 83, 42, 0.1);
-    color: #27532A;
+    color: var(--bg-green);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1054,8 +1054,8 @@ body {
     border-radius: 14px;
     border: 1px solid rgba(30, 53, 40, 0.12);
     background-color: rgba(255, 255, 255, 0.65);
-    color: #1E3528;
-    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    font-family: var(--font-sans);
     font-size: 15px;
     outline: none;
     transition: border-color 0.25s ease, background-color 0.25s ease;
@@ -1066,7 +1066,7 @@ body {
 }
 
 .contact__input:focus {
-    border-color: #27532A;
+    border-color: var(--bg-green);
     background-color: #FFFFFF;
 }
 
@@ -1081,20 +1081,20 @@ body {
     padding: 16px 32px;
     margin-top: 6px;
     border-radius: 999px;
-    background-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    color: var(--text-light);
     font-size: 15px;
     font-weight: 700;
     transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
 .contact__submit:hover {
-    background-color: #1E4220;
+    background-color: var(--bg-green-hover);
     transform: translateY(-2px);
 }
 
 .contact__submit.is-sent {
-    background-color: #D5B475;
+    background-color: var(--accent-gold);
     color: #142019;
     pointer-events: none;
 }
@@ -1116,28 +1116,28 @@ body {
     align-items: center;
     padding: 3px 10px;
     border-radius: 999px;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #9E7428;
+    color: var(--accent-gold-dark);
     background-color: rgba(180, 138, 62, 0.14);
     border: 1px solid rgba(180, 138, 62, 0.35);
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .contact__address-btn:hover .contact__map-pill {
-    background-color: #27532A;
-    border-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    border-color: var(--bg-green);
+    color: var(--text-light);
     transform: translate(2px, -2px);
 }
 
 /* Footer */
 .footer {
-    background-color: #141C17;
-    color: #F7F5EE;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
     padding: 64px 0 40px;
 }
 
@@ -1173,7 +1173,7 @@ body {
 }
 
 .footer__link:hover {
-    color: #D5B475;
+    color: var(--accent-gold);
 }
 
 .footer__bottom {
@@ -1301,7 +1301,7 @@ body {
 
 .chinese-scroll__content {
     padding: 24px 28px 28px;
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 .chinese-scroll__header {
@@ -1314,19 +1314,19 @@ body {
 
 .chinese-scroll__badge {
     display: block;
-    font-family: 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #9E7428;
+    color: var(--accent-gold-dark);
     margin-bottom: 4px;
 }
 
 .chinese-scroll__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 26px;
     font-weight: 600;
-    color: #1E3528;
+    color: var(--text-dark);
 }
 
 .chinese-scroll__close {
@@ -1336,7 +1336,7 @@ body {
     border-radius: 50%;
     border: 1px solid rgba(30, 53, 40, 0.2);
     background-color: rgba(30, 53, 40, 0.06);
-    color: #1E3528;
+    color: var(--text-dark);
     font-size: 22px;
     line-height: 1;
     display: flex;
@@ -1347,8 +1347,8 @@ body {
 }
 
 .chinese-scroll__close:hover {
-    background-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    color: var(--text-light);
     transform: rotate(90deg);
 }
 
@@ -1397,8 +1397,8 @@ body {
     z-index: 2;
     width: 100%;
     max-width: 440px;
-    background-color: #F7F5EE;
-    color: #1E3528;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     border: 1px solid rgba(180, 138, 62, 0.4);
     border-radius: 20px;
     padding: 40px 36px;
@@ -1420,7 +1420,7 @@ body {
     border-radius: 50%;
     border: 1px solid rgba(30, 53, 40, 0.2);
     background-color: rgba(30, 53, 40, 0.05);
-    color: #1E3528;
+    color: var(--text-dark);
     font-size: 22px;
     line-height: 1;
     display: flex;
@@ -1431,13 +1431,13 @@ body {
 }
 
 .member-modal__close:hover {
-    background-color: #27532A;
-    color: #F7F5EE;
+    background-color: var(--bg-green);
+    color: var(--text-light);
     transform: rotate(90deg);
 }
 
 .member-modal__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 36px;
     font-weight: 600;
     line-height: 1.1;
@@ -1447,7 +1447,7 @@ body {
 .member-modal__desc {
     font-size: 15px;
     line-height: 1.6;
-    color: #4A5A50;
+    color: var(--text-muted);
     margin-bottom: 24px;
 }
 
@@ -1460,7 +1460,7 @@ body {
 .member-modal__note {
     font-size: 13px;
     line-height: 1.5;
-    color: #9E7428;
+    color: var(--accent-gold-dark);
     background-color: rgba(180, 138, 62, 0.12);
     padding: 12px 14px;
     border-radius: 10px;
